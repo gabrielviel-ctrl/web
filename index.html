@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Portal do Futebol - Notícias, jogadores e campeonatos">
+    <meta name="author" content="Gabriel Viel">
+    <title>Portal do Futebol - Notícias, Times e Campeonatos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #0b6623 0%, #084d1a 100%);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+        }
+
+        /* Navigation */
+        nav {
+            background: #084d1a;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 0 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            font-size: 1rem;
+        }
+
+        nav a:hover,
+        nav a:focus {
+            color: #ffdd00;
+            text-shadow: 0 0 8px rgba(255, 221, 0, 0.5);
+        }
+
+        /* Banner */
+        .banner {
+            background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), 
+                        url("https://images.unsplash.com/photo-1547347298-4074fc3086f0?auto=format&fit=crop&w=1200&q=80") center/cover;
+            height: 350px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.8);
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .container > h2 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: #0b6623;
+            border-left: 4px solid #0b6623;
+            padding-left: 15px;
+        }
+
+        /* Grid de Notícias */
+        .noticias {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        /* Card */
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .card img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card h3 {
+            color: #0b6623;
+            font-size: 1.3rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .card p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            flex-grow: 1;
+        }
+
+        .card-btn {
+            background: #0b6623;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            align-self: flex-start;
+            font-size: 0.95rem;
+        }
+
+        .card-btn:hover {
+            background: #084d1a;
+        }
+
+        .card-btn:focus {
+            outline: 2px solid #ffdd00;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b6623;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 60px;
+            border-top: 4px solid #084d1a;
+        }
+
+        footer p {
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .banner {
+                font-size: 2rem;
+                height: 250px;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            nav a {
+                font-size: 0.9rem;
+            }
+
+            .container > h2 {
+                font-size: 1.5rem;
+            }
+
+            .noticias {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Acessibilidade */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>⚽ Portal do Futebol</h1>
+        <p>Notícias, jogadores e campeonatos</p>
+    </header>
+
+    <nav role="navigation" aria-label="Menu principal">
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#noticias">Notícias</a></li>
+            <li><a href="#times">Times</a></li>
+            <li><a href="#campeonatos">Campeonatos</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <div class="banner" role="banner">
+        O Mundo da Bola
+    </div>
+
+    <main class="container">
+        <h2 id="noticias">Últimas Notícias</h2>
+
+        <section class="noticias" aria-label="Últimas notícias de futebol">
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1517466787929-bc90951d0974?auto=format&fit=crop&w=800&q=80" alt="Dois jogadores disputando a bola em campo">
+                <div class="card-content">
+                    <h3>Grande Final do Campeonato</h3>
+                    <p>
+                        A decisão promete fortes emoções entre duas equipes tradicionais do futebol brasileiro. Acompanhe todas as ações e reviravoltas desta partida histórica.
+                    </p>
+                    <button class="card-btn" aria-label="Ler mais sobre a Grande Final do Campeonato">Ler Mais</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1518091043644-c1d4457512c6?auto=format&fit=crop&w=800&q=80" alt="Jogador comemorando gol marcado">
+                <div class="card-content">
+                    <h3>Craque da Rodada</h3>
+                    <p>
+                        O atacante marcou três gols e foi eleito o melhor jogador da semana. Seu desempenho impressionou críticos e torcedores ao redor do país.
+                    </p>
+                    <button class="card-btn" aria-label="Ler mais sobre o Craque da Rodada">Ler Mais</button>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1508098682722-e99c643e7485?auto=format&fit=crop&w=800&q=80" alt="Interior moderno de um estádio de futebol">
+                <div class="card-content">
+                    <h3>Novidades nos Estádios</h3>
+                    <p>
+                        Modernização promete melhorar significativamente a experiência dos torcedores com novas tecnologias e infraestrutura de primeira linha.
+                    </p>
+                    <button class="card-btn" aria-label="Ler mais sobre as Novidades nos Estádios">Ler Mais</button>
+                </div>
+            </article>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Portal do Futebol | Desenvolvido com HTML e CSS</p>
+    </footer>
+
+</body>
+</html>
